@@ -347,7 +347,7 @@ html.anim .hero-ft{clip-path:inset(0 0 100% 0)}
     var last=SP.length-1, yTop=44, yBot=vh-48, x=HX, sc=1.5, yy, rot=0, ed=0, si=0;
     var homeZone=SP[last].t-vh*0.55;
     if(y>=homeZone){
-      var hq=clamp((y-homeZone)/(vh*0.42),0,1);
+      var hq=clamp((y-homeZone)/(vh*0.42),0,1); si=-1;
       yy=yTop+(HY-yTop)*hq; sc=1.5-0.5*hq;
     } else {
       var i=0,k;
@@ -374,10 +374,10 @@ html.anim .hero-ft{clip-path:inset(0 0 100% 0)}
     rot=clamp(dy*0.55,-13,13);
     ed=clamp(dy*0.5,-6,6);
     place(x,yy,sc,rot,ed);
-    if(si!==bbi){ bbi=si; bb.textContent=LINES[si]||''; BW=bb.offsetWidth; BH=bb.offsetHeight; }
+    if(si>=0&&si!==bbi){ bbi=si; bb.textContent=LINES[si]; BW=bb.offsetWidth; BH=bb.offsetHeight; }
     var dY=y+yy, clear=true;
     for(k=0;k<HS.length;k++){ if(dY>HS[k][0]&&dY<HS[k][1]) clear=false; }
-    var show=clear&&Math.abs(dy)<1.2&&x<vw-40&&(si>0? yy>150 : yy<90);
+    var show=si>=0&&clear&&Math.abs(dy)<1.2&&x<vw-40&&(si>0? yy>150 : yy<90);
     if(show!==bbon){ bbon=show; bb.classList.toggle('on',show); }
     if(show){
       var bx=Math.min(x+34,vw-18-BW), by=clamp(yy+(sc*20-BH)/2,48,vh-BH-14);
