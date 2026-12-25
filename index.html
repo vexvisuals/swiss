@@ -367,7 +367,14 @@ html.anim .hero-ft{clip-path:inset(0 0 100% 0)}
     place(HX+120, HY+innerHeight*0.42, 1.85, -18, -5);
     requestAnimationFrame(step);
   }
-  function skip(){ if(!landed){ measure(); land(); } if(wlc) wlc.style.display='none'; }
+  function reveal(){
+    if(wlc) wlc.style.display='none';
+    if(revealed) return; revealed=true;
+    geo(); measure(); qi=0; py=anchorY(0); draw(py,0,0,1.5);
+    say(LINES[SP[0].k]||''); bb.classList.add('on'); bbon=true; placeBubble(py);
+    holdUntil=performance.now()+BASE; arrivedAt=performance.now();
+  }
+  function skip(){ if(!landed){ measure(); land(); } reveal(); }
 
   var secs=[].slice.call(document.querySelectorAll('[data-n]')), ct=document.getElementById('ct');
   var trk=document.getElementById('trk'), tkb=document.getElementById('tkb'), tkc=document.getElementById('tkc'),
@@ -380,7 +387,7 @@ html.anim .hero-ft{clip-path:inset(0 0 100% 0)}
   ];
   var SP=[], vw=innerWidth, vh=innerHeight, py=11, maxY=1;
   var bb=document.getElementById('bb'), bbi=-1, bbon=false, BW=180, BH=40, bt=0;
-  var qi=0, flying=false, fy0=0, fy1=0, ft=0, fdur=1000, holdUntil=0, missed=0, started=false, saySkip=false, arrivedAt=0;
+  var revealed=false, qi=0, flying=false, fy0=0, fy1=0, ft=0, fdur=1000, holdUntil=0, missed=0, started=false, saySkip=false, arrivedAt=0;
   var BASE=7000, CAP=12000, SKIP='سبقتك';
   function geo(){ vw=innerWidth; vh=innerHeight; SP=[];
     var all=[hero].concat(secs), i;
@@ -432,6 +439,11 @@ html.anim .hero-ft{clip-path:inset(0 0 100% 0)}
   }
   function tick(now){
     if(reduce||!landed||!SP.length){ requestAnimationFrame(tick); return; }
+    if(!revealed){ qi=0; py=anchorY(0); draw(py,0,0,1.5);
+      if(bbi!==SP[0].k){ say(LINES[SP[0].k]||''); bb.classList.add('on'); bbon=true; }
+      if(bbon) placeBubble(py);
+      requestAnimationFrame(tick); return;
+    }
     if(flying){
       var p=Math.min(1,(now-ft)/fdur), e=eOutQuart(p);
       var y=fy0+(fy1-fy0)*e, v=y-py;
@@ -491,7 +503,7 @@ html.anim .hero-ft{clip-path:inset(0 0 100% 0)}
     for(var i=0;i<secEls.length;i++) io.observe(secEls[i]);
   } else { for(var j=0;j<secEls.length;j++) secEls[j].classList.add('in'); }
 
-  if(reduce){ R.classList.remove('anim'); wlc.style.display='none';
+  if(reduce){ R.classList.remove('anim'); wlc.style.display='none'; revealed=true;
     hdmk.style.visibility='visible'; hdR.style.opacity='1'; rest.style.opacity='1';
     landed=true; measure(); place(HX,HY,0.6,0,0); }
   else{
@@ -500,7 +512,7 @@ html.anim .hero-ft{clip-path:inset(0 0 100% 0)}
     else setTimeout(go,300);
     setTimeout(function(){ if(!landed) skip() },3000);
     ['touchstart','wheel','keydown','pointerdown','scroll'].forEach(function(ev){
-      window.addEventListener(ev,function(){ if(!landed) skip(); else if(wlc.style.display!=='none') wlc.style.display='none'; },{passive:true,once:true});
+      window.addEventListener(ev,function(){ if(!landed) skip(); else reveal(); },{passive:true,once:true});
     });
   }
 
