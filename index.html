@@ -335,7 +335,7 @@ html.anim .hero-ft{clip-path:inset(0 0 100% 0)}
     ey.setAttribute('transform','translate(0,'+ed.toFixed(1)+')');
   }
   function land(){
-    if(landed) return; landed=true;
+    if(landed) return; landed=true; geo();
     hdmk.style.visibility='visible';
     hdR.style.opacity='1'; rest.style.opacity='1'; R.classList.remove('anim');
     if(SP.length){ qi=0; py=anchorY(0); draw(py,0,0,1.5); holdUntil=performance.now()+BASE; arrivedAt=performance.now();
