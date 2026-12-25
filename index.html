@@ -276,7 +276,12 @@ html.anim .hero-ft{clip-path:inset(0 0 100% 0)}
 
 <script>
 (function(){
-  var LINES=['أهلاً. جاهز ننطلق؟','تعالى ورايا. الحكاية مش الكاميرا.','بص على الكادر ده. أربع تيكات، أوضة واحدة.','و أنا مش فريق كبير. ده مقصود.','آخر حتة. يوم واحد و نبني عليه.'];
+  var LINES={w:'أهلاً. جاهز ننطلق؟',
+    why:'المريض بيقرر قبل ما يقعد على الكرسي.',
+    proof:'مفيش ديكور و مفيش ممثلين. يوم عادي، متصوّر صح.',
+    who:'الفريق الصغير هو اللي بيخلي الشغل نضيف.',
+    start:'ابعتلي يوم من العيادة، و أنا أوريك الفرق.',
+    music:'قبل ما تنزل، حاجة تروق بالك.'};
   var R=document.documentElement, reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   var wlc=document.getElementById('wlc'), mk=document.getElementById('mk'), hdmk=document.getElementById('hdmk');
   var heroIn=document.querySelector('.hero-in'), heroFt=document.querySelector('.hero-ft');
@@ -337,7 +342,7 @@ html.anim .hero-ft{clip-path:inset(0 0 100% 0)}
   var HIDE={1:[0.30,0.54],2:[0.18,0.34]};
   function geo(){ vw=innerWidth; vh=innerHeight; SP=[];
     var all=[hero].concat(secs), i;
-    for(i=0;i<all.length;i++) SP.push({t:all[i].offsetTop,h:all[i].offsetHeight});
+    for(i=0;i<all.length;i++) SP.push({t:all[i].offsetTop,h:all[i].offsetHeight,k:i===0?'w':all[i].id});
     maxY=Math.max(1,document.documentElement.scrollHeight-vh);
     HS=[];var q=document.querySelectorAll('h1,h2');
     for(i=0;i<q.length;i++) HS.push([q[i].offsetTop-24,q[i].offsetTop+q[i].offsetHeight+24]);
@@ -374,7 +379,7 @@ html.anim .hero-ft{clip-path:inset(0 0 100% 0)}
     rot=clamp(dy*0.55,-13,13);
     ed=clamp(dy*0.5,-6,6);
     place(x,yy,sc,rot,ed);
-    if(si>=0&&si!==bbi){ bbi=si; bb.textContent=LINES[si]; BW=bb.offsetWidth; BH=bb.offsetHeight; }
+    if(si>=0&&si!==bbi){ bbi=si; bb.textContent=LINES[SP[si].k]||''; BW=bb.offsetWidth; BH=bb.offsetHeight; }
     var dY=y+yy, clear=true;
     for(k=0;k<HS.length;k++){ if(dY>HS[k][0]&&dY<HS[k][1]) clear=false; }
     var show=si>=0&&clear&&Math.abs(dy)<1.2&&x<vw-40&&(si>0? yy>150 : yy<90);
