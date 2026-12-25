@@ -40,19 +40,21 @@ a{color:inherit;text-decoration:none}
 .hd-r{display:flex;gap:5px;color:var(--ink2);transition:opacity .4s ease}
 #ct{color:var(--ink)}
 
-/* character */.cr{position:fixed;left:0;top:0;width:20px;height:20px;z-index:70;pointer-events:none;
+/* character */.cr{position:absolute;left:0;top:0;width:20px;height:20px;z-index:70;pointer-events:none;
   will-change:transform;transform-origin:50% 50%}
+.cr.fx{position:fixed}
 .cr svg{display:block;width:100%;height:100%}
 .cr .fl{animation:flt 4.2s ease-in-out infinite}
 .cr .bl{transform-origin:60px 54px;animation:blk 5.6s steps(1,end) infinite}
 @keyframes flt{0%,100%{transform:translateY(0)}50%{transform:translateY(-1.6px)}}
 @keyframes blk{0%,95%,100%{transform:scaleY(1)}96%,98.6%{transform:scaleY(.06)}}
 @media (prefers-reduced-motion:reduce){.cr .fl,.cr .bl{animation:none}}
-.bb{position:fixed;left:0;top:0;z-index:69;pointer-events:none;max-width:212px;
-  background:var(--paper);border:1px solid var(--ink);padding:7px 9px 8px;
+.bb{position:absolute;left:0;top:0;z-index:69;pointer-events:none;max-width:238px;
   font-family:'Geeza Pro','Noto Naskh Arabic',Tahoma,system-ui,sans-serif;
-  font-size:12.5px;line-height:1.42;color:var(--ink);opacity:0;
+  font-size:12.5px;line-height:1.42;color:var(--ink);text-align:right;opacity:0;
   transition:opacity .16s linear;will-change:opacity,transform}
+.bb::before{content:'';position:absolute;left:-22px;top:9px;width:18px;height:1px;background:var(--ink)}
+.bb:empty{display:none}
 .bb.on{opacity:1}
 @media (prefers-reduced-motion:reduce){.bb{display:none}}
 /* welcome */
@@ -331,7 +333,9 @@ html.anim .hero-ft{clip-path:inset(0 0 100% 0)}
     if(landed) return; landed=true;
     hdmk.style.visibility='visible';
     hdR.style.opacity='1'; rest.style.opacity='1'; R.classList.remove('anim');
-    place(HX,HY,0.6,0,0);
+    if(SP.length){ qi=0; py=anchorY(0); draw(py,0,0,1.5); holdUntil=performance.now()+BASE; arrivedAt=performance.now();
+      say(LINES[SP[0].k]||''); bb.classList.add('on'); bbon=true; placeBubble(anchorY(0)); }
+    else { place(HX,HY,0.6,0,0); }
     onScroll();
   }
   function step(ts){
@@ -358,64 +362,85 @@ html.anim .hero-ft{clip-path:inset(0 0 100% 0)}
     ['04','After','Someone leaving, unhurried. The part a brochure cannot show.']
   ];
   var SP=[], vw=innerWidth, vh=innerHeight, py=11, maxY=1;
-  var bb=document.getElementById('bb'), bbi=-1, bbon=false, BW=180, BH=40, HS=[], bt=0;
-  var HIDE={1:[0.30,0.54],2:[0.18,0.34]};
+  var bb=document.getElementById('bb'), bbi=-1, bbon=false, BW=180, BH=40, bt=0;
+  var qi=0, flying=false, fy0=0, fy1=0, ft=0, fdur=1000, holdUntil=0, missed=0, started=false, saySkip=false, arrivedAt=0;
+  var BASE=7000, CAP=12000, SKIP='سبقتك';
   function geo(){ vw=innerWidth; vh=innerHeight; SP=[];
     var all=[hero].concat(secs), i;
     for(i=0;i<all.length;i++) SP.push({t:all[i].offsetTop,h:all[i].offsetHeight,k:i===0?'w':all[i].id});
     maxY=Math.max(1,document.documentElement.scrollHeight-vh);
-    HS=[];var q=document.querySelectorAll('h1,h2');
-    for(i=0;i<q.length;i++) HS.push([q[i].offsetTop-24,q[i].offsetTop+q[i].offsetHeight+24]);
   }
-  function fly(y){
-    if(reduce||!landed||!SP.length) return;
-    if(y>=maxY-2){ si=-1; place(HX,HY,0.6,0,0); py=HY;
-      if(bbon){bbon=false;bb.classList.remove('on');} if(bbi!==-1){bbi=-1;bb.textContent='';} return; }
-    var last=SP.length-1, yTop=44, yBot=vh-48, x=HX, sc=1.5, yy, rot=0, ed=0, si=0;
-    var homeZone=SP[last].t-vh*0.55;
-    if(y>=homeZone){
-      var hq=clamp((y-homeZone)/(vh*0.42),0,1); si=-1;
-      yy=yTop+(HY-yTop)*hq; sc=1.5-0.9*hq;
+  function say(k){
+    if(k===undefined||k===null){ if(bbi!==-1){bbi=-1;bb.textContent='';bb.classList.remove('on');bbon=false;} return; }
+    bb.textContent=k; bbi=k; BW=bb.offsetWidth; BH=bb.offsetHeight;
+  }
+  function anchorY(i){ return SP[i].t+46; }
+  function draw(y,rot,ed,sc){
+    cr.style.transform='translate3d('+HX.toFixed(1)+'px,'+y.toFixed(1)+'px,0) rotate('+rot.toFixed(1)+'deg) scale('+sc.toFixed(3)+')';
+    ey.setAttribute('transform','translate(0,'+ed.toFixed(1)+')');
+  }
+  function placeBubble(y){
+    var bx=Math.min(HX+52,vw-18-BW);
+    bb.style.transform='translate3d('+bx.toFixed(1)+'px,'+(y+3).toFixed(1)+'px,0)';
+  }
+  function arrive(){
+    flying=false;
+    if(qi>=SP.length-1){ finish(); return; }
+    var k=SP[qi].k;
+    if(saySkip){ say(SKIP); saySkip=false;
+      holdUntil=performance.now()+900;
+      bb.classList.add('on'); bbon=true; placeBubble(anchorY(qi));
+      setTimeout(function(){ if(!flying&&qi<SP.length){ say(LINES[k]||''); placeBubble(anchorY(qi)); } },820);
     } else {
-      var i=0,k;
-      for(k=0;k<SP.length;k++){ if(y>=SP[k].t-1) i=k; }
-      si=i;
-      var per=(i<last?SP[i+1].t:maxY)-SP[i].t; if(per<1) per=1;
-      var raw=clamp((y-SP[i].t)/per,0,1);
-      var cyc=Math.max(1,Math.round(per/(vh*1.25)));
-      var p=(raw*cyc)%1;
-      if(i===0){ yy=HY+(vh+80-HY)*clamp(p/0.62,0,1); sc=1+0.6*clamp(p/0.62,0,1); }
-      else if(p<0.10){ yy=yTop; }
-      else if(p<0.80){ yy=yTop+(yBot-yTop)*eOutQuart((p-0.10)/0.70); }
-      else if(p<0.88){ yy=yBot+(vh+60-yBot)*((p-0.80)/0.08); }
-      else { yy=-64+(yTop+64)*((p-0.88)/0.12); }
-      var hw=HIDE[i];
-      if(hw){ var A=hw[0],B=hw[1],f=-1;
-        if(raw>A-0.03&&raw<A) f=(raw-A+0.03)/0.03;
-        else if(raw>=A&&raw<=B) f=1;
-        else if(raw>B&&raw<B+0.03) f=1-(raw-B)/0.03;
-        if(f>0) x=HX+(vw+56-HX)*f;
+      say(LINES[k]||''); bb.classList.add('on'); bbon=true; placeBubble(anchorY(qi));
+    }
+    holdUntil=performance.now()+BASE; arrivedAt=performance.now();
+  }
+  function departTo(j){
+    if(flying) return;
+    if(j>=SP.length){ j=SP.length-1; }
+    if(qi>=SP.length-1){ finish(); return; }
+    var y0=anchorY(qi), y1=anchorY(j);
+    if(!bbon && !saySkip) missed++;
+    if(bbon){ bb.classList.remove('on'); bbon=false; }
+    var seen = (SP[qi].t < (window.scrollY||0)+vh*0.9);
+    if(!seen){ if(missed===1||missed%2===1){ saySkip=true; } }
+    else { saySkip=false; }
+    fy0=y0; fy1=y1; ft=performance.now(); fdur=900+Math.min(600,(y1-y0)*0.12);
+    flying=true; qi=j;
+  }
+  function finish(){
+    cr.classList.add('fx'); say(null);
+    cr.style.transform='translate3d('+HX.toFixed(1)+'px,'+HY.toFixed(1)+'px,0) rotate(0deg) scale(0.6)';
+  }
+  function tick(now){
+    if(reduce||!landed||!SP.length){ requestAnimationFrame(tick); return; }
+    if(flying){
+      var p=Math.min(1,(now-ft)/fdur), e=eOutQuart(p);
+      var y=fy0+(fy1-fy0)*e, v=y-py;
+      draw(y,clamp(v*0.6,-13,13),clamp(v*0.5,-6,6),1.5); py=y;
+      if(p>=1){ arrive(); }
+    } else if(now>holdUntil){
+      var cur=SP[qi], y0=anchorY(qi);
+      var visible = cur.t < (window.scrollY||0)+vh*0.85;
+      if(visible && !cr.classList.contains('fx') && (now-arrivedAt)<CAP){ holdUntil=now+700; }
+      else departTo(qi+1);
+    } else {
+      var sy=window.scrollY||0;
+      if(sy>anchorY(qi)+40 && qi<SP.length-1){
+        var j=qi;
+        while(j<SP.length-1 && anchorY(j)<sy+vh*0.30) j++;
+        departTo(j);
       }
     }
-    var dy=yy-py; py=yy;
-    rot=clamp(dy*0.55,-13,13);
-    ed=clamp(dy*0.5,-6,6);
-    place(x,yy,sc,rot,ed);
-    if(si<0){ if(bbi!==-1){ bbi=-1; bb.textContent=''; } }
-    else if(si!==bbi){ bbi=si; bb.textContent=LINES[SP[si].k]||''; BW=bb.offsetWidth; BH=bb.offsetHeight; }
-    var show=si>=0&&Math.abs(dy)<1.2&&x<vw-40&&yy>2&&yy<90;
-    if(show!==bbon){ bbon=show; bb.classList.toggle('on',show); }
-    if(show){
-      var bx=Math.min(HX+34,vw-18-BW), by=46;
-      bb.style.transform='translate3d('+bx.toFixed(1)+'px,'+by.toFixed(1)+'px,0)';
-    }
+    requestAnimationFrame(tick);
   }
+  function begin(){ if(started) return; started=true; qi=0; py=anchorY(0); draw(py,0,0,1.5); holdUntil=performance.now()+BASE; requestAnimationFrame(tick); }
   var cur=-1, ticking=false;
   function pad2(n){return (n<10?'0':'')+n}
   function onScroll(){
     var y=window.scrollY||window.pageYOffset;
     hd.classList.toggle('b', y>8);
-    fly(y);
     var best=null;
     for(var i=0;i<secs.length;i++){
       if(secs[i].getBoundingClientRect().top < window.innerHeight*0.45) best=secs[i];
@@ -490,6 +515,7 @@ html.anim .hero-ft{clip-path:inset(0 0 100% 0)}
     mlbl.textContent=on?'Playing':'Play';
   });
   geo();
+  begin();
   window.addEventListener('resize',function(){ geo(); measure(); onScroll(); },{passive:true});
   onScroll();
 })();
