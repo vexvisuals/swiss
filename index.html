@@ -92,7 +92,7 @@ html.anim .hero-in{clip-path:inset(0 0 100% 0)}
 html.anim .hero-ft{clip-path:inset(0 0 100% 0)}
 
 /* sections */
-.sec{padding:62px var(--pad) 0;position:relative;scroll-margin-top:52px}
+.sec{padding:96px var(--pad) 0;position:relative;scroll-margin-top:52px}
 .sec-hd{display:flex;align-items:center;gap:10px;color:var(--ink2);margin-bottom:22px}
 .sec-hd .rl{flex:1;height:1px;background:var(--line)}
 .sec-hd .n{color:var(--ink)}
@@ -163,7 +163,7 @@ html.anim .hero-ft{clip-path:inset(0 0 100% 0)}
   .hero{padding-top:96px}
   .wlc-in{top:32vh}
   .mk.big{font-size:16vw}
-  .sec{padding-top:84px}
+  .sec{padding-top:118px}
   .trk{height:230vh}
   .slate{max-width:520px;margin:0 auto}
 }
@@ -262,8 +262,9 @@ html.anim .hero-ft{clip-path:inset(0 0 100% 0)}
     <li><span class="mono k">02</span><span class="v"><b>Day.</b> We film a normal day at the clinic.</span></li>
     <li><span class="mono k">03</span><span class="v"><b>Cut.</b> One film for the page, short cuts for the feed.</span></li>
   </ul>
-  <a class="cta rv d2" href="mailto:hello@example.com"><span>hello@example.com</span><span class="mono">Write</span></a>
-  <p class="mono note">Placeholder contact</p>
+  <a class="cta rv d2" href="mailto:saifgamal.editor@gmail.com"><span>saifgamal.editor@gmail.com</span><span class="mono">Write</span></a>
+  <p class="mono note"><a href="tel:+201507006930">WhatsApp and bookings 01507006930</a></p>
+  <p class="mono note"><a href="tel:+201507006944">Calls and sales 01507006944</a></p>
 </section>
 </div>
 </main>
@@ -300,7 +301,7 @@ html.anim .hero-ft{clip-path:inset(0 0 100% 0)}
   function measure(){
     var b=hdmk.getBoundingClientRect();
     if(!b.width) return false;
-    HX=b.right+9; HY=b.top+b.height/2-10;
+    HX=b.right+7; HY=b.bottom-12;
     return true;
   }
   function place(x,y,sc,rot,ed){
@@ -311,13 +312,13 @@ html.anim .hero-ft{clip-path:inset(0 0 100% 0)}
     if(landed) return; landed=true;
     hdmk.style.visibility='visible';
     hdR.style.opacity='1'; rest.style.opacity='1'; R.classList.remove('anim');
-    place(HX,HY,1,0,0);
+    place(HX,HY,0.6,0,0);
     onScroll();
   }
   function step(ts){
     if(!t0) t0=ts;
     var q=clamp((ts-t0)/DUR,0,1), e=eOutExpo(q), k=1-e;
-    place(HX+120*k, HY+innerHeight*0.42*k, 1+0.85*k, -18*k, -5*k);
+    place(HX+120*k, HY+innerHeight*0.42*k, 0.6+1.25*k, -18*k, -5*k);
     if(q<1){requestAnimationFrame(step)} else {land()}
   }
   function start(){
@@ -349,11 +350,13 @@ html.anim .hero-ft{clip-path:inset(0 0 100% 0)}
   }
   function fly(y){
     if(reduce||!landed||!SP.length) return;
+    if(y>=maxY-2){ si=-1; place(HX,HY,0.6,0,0); py=HY;
+      if(bbon){bbon=false;bb.classList.remove('on');} if(bbi!==-1){bbi=-1;bb.textContent='';} return; }
     var last=SP.length-1, yTop=44, yBot=vh-48, x=HX, sc=1.5, yy, rot=0, ed=0, si=0;
     var homeZone=SP[last].t-vh*0.55;
     if(y>=homeZone){
       var hq=clamp((y-homeZone)/(vh*0.42),0,1); si=-1;
-      yy=yTop+(HY-yTop)*hq; sc=1.5-0.5*hq;
+      yy=yTop+(HY-yTop)*hq; sc=1.5-0.9*hq;
     } else {
       var i=0,k;
       for(k=0;k<SP.length;k++){ if(y>=SP[k].t-1) i=k; }
@@ -379,13 +382,12 @@ html.anim .hero-ft{clip-path:inset(0 0 100% 0)}
     rot=clamp(dy*0.55,-13,13);
     ed=clamp(dy*0.5,-6,6);
     place(x,yy,sc,rot,ed);
-    if(si>=0&&si!==bbi){ bbi=si; bb.textContent=LINES[SP[si].k]||''; BW=bb.offsetWidth; BH=bb.offsetHeight; }
-    var dY=y+yy, clear=true;
-    for(k=0;k<HS.length;k++){ if(dY>HS[k][0]&&dY<HS[k][1]) clear=false; }
-    var show=si>=0&&clear&&Math.abs(dy)<1.2&&x<vw-40&&(si>0? yy>150 : yy<90);
+    if(si<0){ if(bbi!==-1){ bbi=-1; bb.textContent=''; } }
+    else if(si!==bbi){ bbi=si; bb.textContent=LINES[SP[si].k]||''; BW=bb.offsetWidth; BH=bb.offsetHeight; }
+    var show=si>=0&&Math.abs(dy)<1.2&&x<vw-40&&yy>2&&yy<90;
     if(show!==bbon){ bbon=show; bb.classList.toggle('on',show); }
     if(show){
-      var bx=Math.min(x+34,vw-18-BW), by=clamp(yy+(sc*20-BH)/2,48,vh-BH-14);
+      var bx=Math.min(HX+34,vw-18-BW), by=46;
       bb.style.transform='translate3d('+bx.toFixed(1)+'px,'+by.toFixed(1)+'px,0)';
     }
   }
@@ -427,7 +429,7 @@ html.anim .hero-ft{clip-path:inset(0 0 100% 0)}
 
   if(reduce){ R.classList.remove('anim'); wlc.style.display='none';
     hdmk.style.visibility='visible'; hdR.style.opacity='1'; rest.style.opacity='1';
-    landed=true; measure(); place(HX,HY,1,0,0); }
+    landed=true; measure(); place(HX,HY,0.6,0,0); }
   else{
     var go=function(){ geo(); start() };
     if(document.fonts&&document.fonts.ready){ document.fonts.ready.then(go); setTimeout(go,700); }
