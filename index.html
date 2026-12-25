@@ -43,17 +43,22 @@ a{color:inherit;text-decoration:none}
 /* character */.cr{position:absolute;left:0;top:0;width:20px;height:20px;z-index:70;pointer-events:none;
   will-change:transform;transform-origin:50% 50%}
 .cr.fx{position:fixed}
+.cr .tr{position:absolute;left:50%;width:1px;background:var(--ink);opacity:0;transition:opacity .12s linear}
+.cr .tr.a{height:9px;top:-11px;margin-left:-5px}
+.cr .tr.b{height:16px;top:-19px}
+.cr .tr.c{height:7px;top:-9px;margin-left:5px}
+.cr.fly .tr{opacity:.5}
 .cr svg{display:block;width:100%;height:100%}
 .cr .fl{animation:flt 4.2s ease-in-out infinite}
 .cr .bl{transform-origin:60px 54px;animation:blk 5.6s steps(1,end) infinite}
 @keyframes flt{0%,100%{transform:translateY(0)}50%{transform:translateY(-1.6px)}}
 @keyframes blk{0%,95%,100%{transform:scaleY(1)}96%,98.6%{transform:scaleY(.06)}}
 @media (prefers-reduced-motion:reduce){.cr .fl,.cr .bl{animation:none}}
-.bb{position:absolute;left:0;top:0;z-index:69;pointer-events:none;max-width:238px;
+.bb{position:absolute;left:0;top:0;z-index:69;pointer-events:none;max-width:212px;
+  background:var(--paper);border:1px solid var(--ink);padding:7px 9px 8px;
   font-family:'Geeza Pro','Noto Naskh Arabic',Tahoma,system-ui,sans-serif;
   font-size:12.5px;line-height:1.42;color:var(--ink);text-align:right;opacity:0;
   transition:opacity .16s linear;will-change:opacity,transform}
-.bb::before{content:'';position:absolute;left:-22px;top:9px;width:18px;height:1px;background:var(--ink)}
 .bb:empty{display:none}
 .bb.on{opacity:1}
 @media (prefers-reduced-motion:reduce){.bb{display:none}}
@@ -68,7 +73,7 @@ html.anim #hdmk{visibility:hidden}
 html.anim .hd-r{opacity:0}
 
 /* hero */
-.hero{position:relative;padding:74px var(--pad) 0;min-height:88svh;display:flex;flex-direction:column}
+.hero{position:relative;padding:100px var(--pad) 0;min-height:88svh;display:flex;flex-direction:column}
 .grid{position:absolute;inset:0;display:grid;grid-template-columns:repeat(4,1fr);gap:var(--g);
   padding:0 var(--pad);pointer-events:none;z-index:0;--gv:1}
 .grid i{border-left:1px solid var(--line);transform:scaleY(var(--gv));transform-origin:top}
@@ -169,7 +174,7 @@ html.anim .hero-ft{clip-path:inset(0 0 100% 0)}
 
 @media (min-width:700px){
   :root{--pad:34px;--g:18px}
-  .hero{padding-top:96px}
+  .hero{padding-top:120px}
   .wlc-in{top:32vh}
   .mk.big{font-size:16vw}
   .sec{padding-top:118px}
@@ -195,7 +200,7 @@ html.anim .hero-ft{clip-path:inset(0 0 100% 0)}
 <div class="cr" id="cr" aria-hidden="true"><svg viewBox="0 0 120 120">
 <g class="fl"><path d="M58 11Q60 7 62 11Q88 34 98 62L116 108Q118 113 113 112L60 94L7 112Q2 113 4 108L22 62Q32 34 58 11Z" fill="#111"/>
 <g class="ey" id="ey"><g class="bl"><circle cx="44" cy="54" r="12.5" fill="#F4F4F2"/><circle cx="76" cy="54" r="12.5" fill="#F4F4F2"/></g></g>
-<rect x="49" y="73" width="22" height="6" rx="1.5" fill="#F4F4F2"/></g></svg></div>
+<rect x="49" y="73" width="22" height="6" rx="1.5" fill="#F4F4F2"/></g></svg><i class="tr a"></i><i class="tr b"></i><i class="tr c"></i></div>
 
 
 <main>
@@ -334,7 +339,7 @@ html.anim .hero-ft{clip-path:inset(0 0 100% 0)}
     hdmk.style.visibility='visible';
     hdR.style.opacity='1'; rest.style.opacity='1'; R.classList.remove('anim');
     if(SP.length){ qi=0; py=anchorY(0); draw(py,0,0,1.5); holdUntil=performance.now()+BASE; arrivedAt=performance.now();
-      say(LINES[SP[0].k]||''); bb.classList.add('on'); bbon=true; placeBubble(anchorY(0)); }
+      say(LINES[SP[0].k]||''); bb.classList.add('on'); bbon=true; placeBubble(py); }
     else { place(HX,HY,0.6,0,0); }
     onScroll();
   }
@@ -384,15 +389,15 @@ html.anim .hero-ft{clip-path:inset(0 0 100% 0)}
     bb.style.transform='translate3d('+bx.toFixed(1)+'px,'+(y+3).toFixed(1)+'px,0)';
   }
   function arrive(){
-    flying=false;
+    flying=false; cr.classList.remove('fly');
     if(qi>=SP.length-1){ finish(); return; }
     var k=SP[qi].k;
     if(saySkip){ say(SKIP); saySkip=false;
       holdUntil=performance.now()+900;
       bb.classList.add('on'); bbon=true; placeBubble(anchorY(qi));
-      setTimeout(function(){ if(!flying&&qi<SP.length){ say(LINES[k]||''); placeBubble(anchorY(qi)); } },820);
+      setTimeout(function(){ if(!flying&&qi<SP.length){ say(LINES[k]||''); placeBubble(py); } },820);
     } else {
-      say(LINES[k]||''); bb.classList.add('on'); bbon=true; placeBubble(anchorY(qi));
+      say(LINES[k]||''); bb.classList.add('on'); bbon=true; placeBubble(py);
     }
     holdUntil=performance.now()+BASE; arrivedAt=performance.now();
   }
@@ -407,10 +412,10 @@ html.anim .hero-ft{clip-path:inset(0 0 100% 0)}
     if(!seen){ if(missed===1||missed%2===1){ saySkip=true; } }
     else { saySkip=false; }
     fy0=y0; fy1=y1; ft=performance.now(); fdur=900+Math.min(600,(y1-y0)*0.12);
-    flying=true; qi=j;
+    flying=true; qi=j; cr.classList.add('fly');
   }
   function finish(){
-    cr.classList.add('fx'); say(null);
+    cr.classList.add('fx'); cr.classList.remove('fly'); say(null);
     cr.style.transform='translate3d('+HX.toFixed(1)+'px,'+HY.toFixed(1)+'px,0) rotate(0deg) scale(0.6)';
   }
   function tick(now){
@@ -426,6 +431,7 @@ html.anim .hero-ft{clip-path:inset(0 0 100% 0)}
       if(visible && !cr.classList.contains('fx') && (now-arrivedAt)<CAP){ holdUntil=now+700; }
       else departTo(qi+1);
     } else {
+      if(bbon) placeBubble(py);
       var sy=window.scrollY||0;
       if(sy>anchorY(qi)+40 && qi<SP.length-1){
         var j=qi;
