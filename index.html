@@ -187,9 +187,8 @@ html.anim .hero-ft{clip-path:inset(0 0 100% 0)}
 .mdisc{display:block;width:100%;height:100%;padding:0;border:0;background:none;cursor:pointer;border-radius:50%}
 .mdisc svg{display:block;width:100%;height:100%}
 .mdisc:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
-.marm{position:absolute;top:-8px;right:-14px;width:46px;height:112px;pointer-events:none;
-  transform-origin:50% 10%;transform:rotate(-26deg);transition:transform .7s cubic-bezier(.16,1,.3,1)}
-.marm.on{transform:rotate(7deg);transition:transform 44s linear}
+.marm{position:absolute;top:-5px;left:132px;width:32px;height:71px;pointer-events:none;transform-origin:50% 4.8px;transform:rotate(-35deg);transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.marm.on{transform:rotate(25deg)}
 /* footer */
 .ft{margin-top:56px;padding:14px var(--pad) 24px;border-top:1px solid var(--line);
   display:flex;justify-content:space-between;color:var(--ink2)}
@@ -287,7 +286,7 @@ html.anim .hero-ft{clip-path:inset(0 0 100% 0)}
   <p class="body rv">A tone the browser makes, or one of two tracks. Nothing loads until you press play.</p>
   <div class="mcard rv d1">
     <button class="mdisc" id="mplay" aria-label="Play the tone" aria-pressed="false"><svg viewBox="0 0 168 168" aria-hidden="true"><circle class="db" cx="84" cy="84" r="83" fill="#111"/><circle cx="84" cy="84" r="30" class="dg" fill="none" stroke="#57574F" stroke-width="0.8"/><circle cx="84" cy="84" r="37" fill="none" stroke="#57574F" stroke-width="0.8"/><circle cx="84" cy="84" r="44" fill="none" stroke="#57574F" stroke-width="0.8"/><circle cx="84" cy="84" r="51" fill="none" stroke="#57574F" stroke-width="0.8"/><circle cx="84" cy="84" r="58" fill="none" stroke="#57574F" stroke-width="0.8"/><circle cx="84" cy="84" r="65" fill="none" stroke="#57574F" stroke-width="0.8"/><circle cx="84" cy="84" r="72" fill="none" stroke="#57574F" stroke-width="0.8"/><circle cx="84" cy="84" r="79" fill="none" stroke="#57574F" stroke-width="0.8"/><circle class="dc" cx="84" cy="84" r="17" fill="#F4F4F2"/></svg></button>
-    <svg class="marm" id="marm" viewBox="0 0 46 112" aria-hidden="true"><circle cx="23" cy="9" r="6" fill="#111"/><rect x="21.5" y="12" width="3" height="82" fill="#111"/><rect x="14" y="92" width="18" height="12" fill="#111"/></svg>
+    <svg class="marm" id="marm" viewBox="0 0 20 44" aria-hidden="true"><circle cx="10" cy="3" r="3.4" fill="#111"/><rect x="9" y="3" width="2" height="32" fill="#111"/><rect x="4.5" y="33.5" width="11" height="7" rx="1" fill="#111"/></svg>
   </div>
   <p class="mono note" id="mlbl">Play</p>
     <p class="mono msrc" id="msrc"><button type="button" class="s on" data-src="tone">Tone</button><span>/</span><button type="button" class="s" data-src="1">01</button><span>/</span><button type="button" class="s" data-src="2">02</button></p>
