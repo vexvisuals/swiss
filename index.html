@@ -153,6 +153,13 @@ html.anim .hero-ft{clip-path:inset(0 0 100% 0)}
 .cta .mono{color:var(--ink2)}
 .note{margin-top:9px;color:var(--ink2)}
 
+.mcard{position:relative;width:168px;height:168px;margin:24px 0 12px}
+.mdisc{display:block;width:100%;height:100%;padding:0;border:0;background:none;cursor:pointer;border-radius:50%}
+.mdisc svg{display:block;width:100%;height:100%}
+.mdisc:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+.marm{position:absolute;top:-8px;right:-14px;width:46px;height:112px;pointer-events:none;
+  transform-origin:50% 10%;transform:rotate(-26deg);transition:transform .7s cubic-bezier(.16,1,.3,1)}
+.marm.on{transform:rotate(7deg);transition:transform 44s linear}
 /* footer */
 .ft{margin-top:56px;padding:14px var(--pad) 24px;border-top:1px solid var(--line);
   display:flex;justify-content:space-between;color:var(--ink2)}
@@ -180,7 +187,7 @@ html.anim .hero-ft{clip-path:inset(0 0 100% 0)}
 
 <header class="hd" id="hd">
   <a class="mk" id="hdmk" href="#top">VEX</a>
-  <div class="hd-r mono"><span id="ct">00</span><span>/</span><span>04</span></div>
+  <div class="hd-r mono"><span id="ct">00</span><span>/</span><span>05</span></div>
 </header>
 <div class="bb" id="bb" dir="rtl" lang="ar"></div>
 <div class="cr" id="cr" aria-hidden="true"><svg viewBox="0 0 120 120">
@@ -199,8 +206,9 @@ html.anim .hero-ft{clip-path:inset(0 0 100% 0)}
     <nav class="idx" aria-label="Contents">
       <a href="#why"><span class="mono n">01</span><span class="t">Why it matters</span><span class="sp"></span><span class="mono ar">↓</span></a>
       <a href="#proof"><span class="mono n">02</span><span class="t">The proof</span><span class="sp"></span><span class="mono ar">↓</span></a>
-      <a href="#who"><span class="mono n">03</span><span class="t">Who is behind it</span><span class="sp"></span><span class="mono ar">↓</span></a>
-      <a href="#start"><span class="mono n">04</span><span class="t">How to start</span><span class="sp"></span><span class="mono ar">↓</span></a>
+      <a href="#music"><span class="mono n">03</span><span class="t">A pause</span><span class="sp"></span><span class="mono ar">↓</span></a>
+      <a href="#who"><span class="mono n">04</span><span class="t">Who is behind it</span><span class="sp"></span><span class="mono ar">↓</span></a>
+      <a href="#start"><span class="mono n">05</span><span class="t">How to start</span><span class="sp"></span><span class="mono ar">↓</span></a>
     </nav>
   </div>
   <div class="hero-ft mono"><span>Egypt · 2026</span><span>Scroll</span></div>
@@ -242,19 +250,30 @@ html.anim .hero-ft{clip-path:inset(0 0 100% 0)}
   <a class="hand mono" href="#who"><span class="ar">→</span><span>Who is behind the camera</span><span class="sp"></span><span>03</span></a>
 </section>
 
-<section class="sec" id="who" data-n="03">
-  <div class="sec-hd"><span class="mono n">03</span><span class="rl"></span><span class="mono">Who is behind it</span></div>
+<section class="sec" id="music" data-n="03">
+  <div class="sec-hd"><span class="mono n">03</span><span class="rl"></span><span class="mono">A pause</span></div>
+  <h2 class="ln">A pause.</h2>
+  <p class="body rv">A tone, not a track. It is made in the browser as it plays, so there is nothing to download.</p>
+  <div class="mcard rv d1">
+    <button class="mdisc" id="mplay" aria-label="Play the tone" aria-pressed="false"><svg viewBox="0 0 168 168" aria-hidden="true"><circle cx="84" cy="84" r="83" fill="#111"/><circle cx="84" cy="84" r="30" fill="none" stroke="#57574F" stroke-width="0.8"/><circle cx="84" cy="84" r="37" fill="none" stroke="#57574F" stroke-width="0.8"/><circle cx="84" cy="84" r="44" fill="none" stroke="#57574F" stroke-width="0.8"/><circle cx="84" cy="84" r="51" fill="none" stroke="#57574F" stroke-width="0.8"/><circle cx="84" cy="84" r="58" fill="none" stroke="#57574F" stroke-width="0.8"/><circle cx="84" cy="84" r="65" fill="none" stroke="#57574F" stroke-width="0.8"/><circle cx="84" cy="84" r="72" fill="none" stroke="#57574F" stroke-width="0.8"/><circle cx="84" cy="84" r="79" fill="none" stroke="#57574F" stroke-width="0.8"/><circle cx="84" cy="84" r="17" fill="#F4F4F2"/></svg></button>
+    <svg class="marm" id="marm" viewBox="0 0 46 112" aria-hidden="true"><circle cx="23" cy="9" r="6" fill="#111"/><rect x="21.5" y="12" width="3" height="82" fill="#111"/><rect x="14" y="92" width="18" height="12" fill="#111"/></svg>
+  </div>
+  <p class="mono note" id="mlbl">Play</p>
+</section>
+
+<section class="sec" id="who" data-n="04">
+  <div class="sec-hd"><span class="mono n">04</span><span class="rl"></span><span class="mono">Who is behind it</span></div>
   <h2 class="ln">One studio.<br>Small on purpose.</h2>
   <div class="body">
     <p class="lead rv">VEX is run by Saif. He shoots, directs and cuts.</p>
     <p class="rv d1">A clinic day brings the crew the day needs, no more. Nothing is staged that the clinic does not already do.</p>
     <p class="rv d2">We work in Egypt, in Arabic, around the clinic's own schedule. The patients in the film are the clinic's patients.</p>
   </div>
-  <a class="hand mono rv d2" href="#start"><span class="ar">→</span><span>How to start</span><span class="sp"></span><span>04</span></a>
+  <a class="hand mono rv d2" href="#start"><span class="ar">→</span><span>How to start</span><span class="sp"></span><span>05</span></a>
 </section>
 
-<section class="sec" id="start" data-n="04">
-  <div class="sec-hd"><span class="mono n">04</span><span class="rl"></span><span class="mono">How to start</span></div>
+<section class="sec" id="start" data-n="05">
+  <div class="sec-hd"><span class="mono n">05</span><span class="rl"></span><span class="mono">How to start</span></div>
   <h2 class="ln">Start with<br>a day.</h2>
   <p class="body rv">Send the clinic's name and the room you want filmed. We come, watch a normal day, and send back a cut.</p>
   <ul class="steps rv d1">
@@ -439,6 +458,37 @@ html.anim .hero-ft{clip-path:inset(0 0 100% 0)}
       window.addEventListener(ev,function(){ if(!landed) skip(); else if(wlc.style.display!=='none') wlc.style.display='none'; },{passive:true,once:true});
     });
   }
+
+  var mplay=document.getElementById('mplay'), marm=document.getElementById('marm'), mlbl=document.getElementById('mlbl');
+  var AC=null, on=false, nd=null;
+  function tone(){
+    var C=window.AudioContext||window.webkitAudioContext; if(!C) return;
+    AC=AC||new C(); if(AC.state==='suspended') AC.resume();
+    var g=AC.createGain(), f=AC.createBiquadFilter(), os=[], i;
+    g.gain.value=0; f.type='lowpass'; f.frequency.value=820; f.connect(g); g.connect(AC.destination);
+    var fr=[110,164.81,220,329.63];
+    for(i=0;i<fr.length;i++){
+      var o=AC.createOscillator(), og=AC.createGain();
+      o.type='sine'; o.frequency.value=fr[i]; og.gain.value=i?0.08:0.2;
+      o.connect(og); og.connect(f); o.start(); os.push(o);
+    }
+    var l=AC.createOscillator(), lg=AC.createGain();
+    l.frequency.value=0.16; lg.gain.value=0.3; l.connect(lg); lg.connect(g.gain); l.start();
+    g.gain.setTargetAtTime(0.5,AC.currentTime,0.9);
+    nd={g:g,os:os,l:l};
+  }
+  function hush(){
+    if(!nd) return; var n=nd; nd=null;
+    n.g.gain.setTargetAtTime(0,AC.currentTime,0.22);
+    setTimeout(function(){ for(var i=0;i<n.os.length;i++){try{n.os[i].stop()}catch(e){}} try{n.l.stop()}catch(e){} },800);
+  }
+  if(mplay) mplay.addEventListener('click',function(){
+    on=!on;
+    if(on){ tone(); } else { hush(); }
+    marm.classList.toggle('on',on);
+    mplay.setAttribute('aria-pressed',on?'true':'false');
+    mlbl.textContent=on?'Playing':'Play';
+  });
   geo();
   window.addEventListener('resize',function(){ geo(); measure(); onScroll(); },{passive:true});
   onScroll();
