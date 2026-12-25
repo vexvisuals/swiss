@@ -431,6 +431,8 @@ html.anim .hero-ft{clip-path:inset(0 0 100% 0)}
       if(visible && !cr.classList.contains('fx') && (now-arrivedAt)<CAP){ holdUntil=now+700; }
       else departTo(qi+1);
     } else {
+      py=anchorY(qi); draw(py,0,0,1.5);
+      if(bbi!==SP[qi].k){ say(LINES[SP[qi].k]||''); bb.classList.add('on'); bbon=true; }
       if(bbon) placeBubble(py);
       var sy=window.scrollY||0;
       if(sy>anchorY(qi)+40 && qi<SP.length-1){
