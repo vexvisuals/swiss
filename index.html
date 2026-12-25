@@ -507,8 +507,7 @@ html.anim .hero-ft{clip-path:inset(0 0 100% 0)}
       }
     }
   }
-  window.addEventListener('scroll',function(){ if(!ticking){ticking=true;requestAnimationFrame(function(){onScroll();ticking=false})}
-    clearTimeout(bt); bt=setTimeout(function(){ fly(window.scrollY||window.pageYOffset) },160); },{passive:true});
+  window.addEventListener('scroll',function(){ if(!ticking){ticking=true;requestAnimationFrame(function(){onScroll();ticking=false})} },{passive:true});
 
   var secEls=document.querySelectorAll('.sec');
   if('IntersectionObserver' in window){
