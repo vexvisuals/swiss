@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="theme-color" content="#F4F4F2">
+<title>VEX — Film for clinics</title>
+<link rel="preload" href="it7.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.className='js anim'</script>
+<style>
+@font-face{font-family:'IT';src:url(it4.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'IT';src:url(it7.woff2) format('woff2');font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:'SM';src:url(sm.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap}
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  --paper:#F4F4F2;--ink:#111111;--ink2:#57574F;--line:#C6C6C0;--rec:#C0322A;
+  --pad:20px;--g:10px;
+  --sans:'IT',-apple-system,'Helvetica Neue',Roboto,Arial,sans-serif;
+  --mono:'SM',ui-monospace,'SFMono-Regular',Menlo,monospace;
+}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);
+  font-size:15.5px;line-height:1.45;font-weight:400;-webkit-font-smoothing:antialiased}
+.mono{font-family:var(--mono);font-size:9.5px;line-height:1.35;letter-spacing:.155em;text-transform:uppercase}
+h1,h2{margin:0;font-weight:700;letter-spacing:-.028em;line-height:.95}
+h1{font-size:clamp(40px,12.4vw,72px)}
+h2{font-size:clamp(27px,8.3vw,44px);line-height:1.0;letter-spacing:-.024em}
+p{margin:0}
+a{color:inherit;text-decoration:none}
+
+/* header */
+.hd{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;align-items:baseline;
+  justify-content:space-between;padding:15px var(--pad) 13px;background:var(--paper);
+  border-bottom:1px solid transparent;transition:border-color .35s ease}
+.hd.b{border-bottom-color:var(--line)}
+.mk{font-weight:700;font-size:14px;line-height:.8;letter-spacing:-.02em;display:inline-block}
+.hd-r{display:flex;gap:5px;color:var(--ink2);transition:opacity .4s ease}
+#ct{color:var(--ink)}
+
+/* welcome */
+.wlc{position:fixed;inset:0;z-index:60;background:var(--paper)}
+.wlc-in{position:absolute;left:var(--pad);right:var(--pad);top:36vh}
+.mk.big{font-size:33vw;line-height:.78;letter-spacing:-.035em;display:block;will-change:transform;transform-origin:0 0}
+.wsub{margin-top:16px;display:flex;justify-content:space-between;
+  border-top:1px solid var(--line);padding-top:9px;color:var(--ink2)}
+html:not(.js) .wlc{display:none}
+html.anim #hdmk{visibility:hidden}
+html.anim .hd-r{opacity:0}
+
+/* hero */
+.hero{position:relative;padding:74px var(--pad) 0;min-height:88svh;display:flex;flex-direction:column}
+.grid{position:absolute;inset:0;display:grid;grid-template-columns:repeat(4,1fr);gap:var(--g);
+  padding:0 var(--pad);pointer-events:none;z-index:0;--gv:1}
+.grid i{border-left:1px solid var(--line);transform:scaleY(var(--gv));transform-origin:top}
+.grid::after{content:'';position:absolute;top:0;bottom:0;right:var(--pad);width:1px;
+  background:var(--line);transform:scaleY(var(--gv));transform-origin:top}
+html.anim .grid{--gv:0}
+.hero-in{position:relative;z-index:1;flex:1;display:flex;flex-direction:column}
+.lbl{color:var(--ink2);margin-bottom:22px}
+h1{margin-bottom:18px}
+.lede{max-width:31ch;font-size:15.5px;line-height:1.42}
+.idx{margin-top:auto;padding-bottom:6px}
+.idx a{display:flex;align-items:baseline;gap:11px;padding:11px 0 12px;
+  border-top:1px solid var(--line)}
+.idx a:last-child{border-bottom:1px solid var(--line)}
+.idx .n{color:var(--ink2);width:18px}
+.idx .t{font-size:14.5px;letter-spacing:-.01em}
+.idx .sp{flex:1}
+.idx .ar{color:var(--ink2)}
+.hero-ft{padding:13px 0 17px;display:flex;justify-content:space-between;
+  color:var(--ink2);position:relative;z-index:1}
+html.anim #rest{opacity:0}
+html.anim .hero-in{clip-path:inset(0 0 100% 0)}
+html.anim .hero-ft{clip-path:inset(0 0 100% 0)}
+
+/* sections */
+.sec{padding:62px var(--pad) 0;position:relative;scroll-margin-top:52px}
+.sec-hd{display:flex;align-items:center;gap:10px;color:var(--ink2);margin-bottom:22px}
+.sec-hd .rl{flex:1;height:1px;background:var(--line)}
+.sec-hd .n{color:var(--ink)}
+.sec p{max-width:32ch}
+.sec p+p{margin-top:13px}
+.body{margin-top:20px}
+.lead{font-size:17px;line-height:1.38;letter-spacing:-.012em}
+.hand{display:flex;align-items:center;gap:10px;margin-top:30px;padding:14px 0;
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line);min-height:46px}
+.hand .ar{color:var(--ink2)}
+.hand .sp{flex:1}
+
+/* reveal */
+.js .rv{opacity:0;transform:translateY(14px);transition:opacity .8s cubic-bezier(.16,1,.3,1),transform .8s cubic-bezier(.16,1,.3,1)}
+.js .in .rv{opacity:1;transform:none}
+.js .rv.d1{transition-delay:.08s}
+.js .rv.d2{transition-delay:.16s}
+.js .ln{clip-path:inset(0 0 106% 0);transition:clip-path .95s cubic-bezier(.16,1,.3,1)}
+.js .in .ln{clip-path:inset(0 0 -14px 0)}
+@media (prefers-reduced-motion:reduce){
+  .js .rv{opacity:1;transform:none;transition:none}
+  .js .ln{clip-path:none;transition:none}
+}
+
+/* proof slate */
+.trk{position:relative;height:250vh;margin-top:22px}
+.pin{position:sticky;top:0;height:100svh;display:flex;align-items:center}
+.slate{width:100%;border:1px solid var(--ink);position:relative;background:var(--paper)}
+.slate-t{height:26px;border-bottom:1px solid var(--ink);display:flex;align-items:center;
+  justify-content:space-between;padding:0 9px;color:var(--ink2)}
+.slate-b{aspect-ratio:1/1;padding:13px 12px 12px;display:flex;flex-direction:column;
+  position:relative;overflow:hidden}
+.tk{display:flex;align-items:flex-start;gap:11px;position:relative;z-index:1}
+.tk-n{font-family:var(--mono);font-size:44px;line-height:.82;letter-spacing:-.05em;min-width:56px}
+.tk-h{font-size:27px;font-weight:700;letter-spacing:-.025em;line-height:.92;text-transform:uppercase}
+.tk-d{margin:auto 0;font-size:16px;line-height:1.36;color:var(--ink2);max-width:21ch;letter-spacing:-.005em}
+.slate-f{display:flex;justify-content:space-between;align-items:center;color:var(--ink2);
+  border-top:1px solid var(--line);padding-top:8px;position:relative;z-index:1}
+.rec{display:inline-block;width:6px;height:6px;background:var(--rec);border-radius:50%;margin-right:5px;vertical-align:1px}
+.cor{position:absolute;width:8px;height:8px;border:1px solid var(--ink);z-index:2}
+.cor.a{top:-1px;left:-1px;border-right:0;border-bottom:0}
+.cor.b{top:-1px;right:-1px;border-left:0;border-bottom:0}
+.cor.c{bottom:-1px;left:-1px;border-right:0;border-top:0}
+.cor.d{bottom:-1px;right:-1px;border-left:0;border-top:0}
+.cut{animation:cut .2s steps(2,end) 1}
+@keyframes cut{from{opacity:.2;transform:translateY(3px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.cut{animation:none}}
+
+/* steps */
+.steps{list-style:none;margin:22px 0 0;padding:0;border-top:1px solid var(--line)}
+.steps li{display:grid;grid-template-columns:32px 1fr;gap:10px;
+  padding:12px 0 13px;border-bottom:1px solid var(--line);align-items:baseline}
+.steps .k{color:var(--ink2)}
+.steps .v{font-size:15px;line-height:1.34;max-width:26ch}
+.steps .v b{font-weight:700}
+.cta{margin-top:26px;border:1px solid var(--ink);padding:15px 13px;
+  display:flex;justify-content:space-between;align-items:center;font-size:16.5px;letter-spacing:-.01em}
+.cta .mono{color:var(--ink2)}
+.note{margin-top:9px;color:var(--ink2)}
+
+/* footer */
+.ft{margin-top:56px;padding:14px var(--pad) 24px;border-top:1px solid var(--line);
+  display:flex;justify-content:space-between;color:var(--ink2)}
+.ft .mk{font-size:12px;color:var(--ink)}
+
+@media (min-width:700px){
+  :root{--pad:34px;--g:18px}
+  .hero{padding-top:96px}
+  .wlc-in{top:32vh}
+  .mk.big{font-size:16vw}
+  .sec{padding-top:84px}
+  .trk{height:230vh}
+  .slate{max-width:520px;margin:0 auto}
+}
+</style>
+</head>
+<body>
+
+<div class="wlc" id="wlc" aria-hidden="true">
+  <div class="wlc-in">
+    <span class="mk big" id="mk">VEX</span>
+    <div class="wsub mono"><span>[ Visual production ]</span><span>Egypt</span></div>
+  </div>
+</div>
+
+<header class="hd" id="hd">
+  <a class="mk" id="hdmk" href="#top">VEX</a>
+  <div class="hd-r mono"><span id="ct">00</span><span>/</span><span>04</span></div>
+</header>
+
+<main>
+<section class="hero" id="top">
+  <div class="grid" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <div class="hero-in">
+    <p class="mono lbl">[ 00 — Film for clinics ]</p>
+    <h1>We shoot<br>at the clinic.</h1>
+    <p class="lede">VEX makes video for clinics and medical centres in Egypt. The room, the light, the team, the chair. Shot where the work happens.</p>
+    <nav class="idx" aria-label="Contents">
+      <a href="#why"><span class="mono n">01</span><span class="t">Why it matters</span><span class="sp"></span><span class="mono ar">↓</span></a>
+      <a href="#proof"><span class="mono n">02</span><span class="t">The proof</span><span class="sp"></span><span class="mono ar">↓</span></a>
+      <a href="#who"><span class="mono n">03</span><span class="t">Who is behind it</span><span class="sp"></span><span class="mono ar">↓</span></a>
+      <a href="#start"><span class="mono n">04</span><span class="t">How to start</span><span class="sp"></span><span class="mono ar">↓</span></a>
+    </nav>
+  </div>
+  <div class="hero-ft mono"><span>Egypt · 2026</span><span>Scroll</span></div>
+</section>
+
+<div id="rest">
+<section class="sec" id="why" data-n="01">
+  <div class="sec-hd"><span class="mono n">01</span><span class="rl"></span><span class="mono">Why it matters</span></div>
+  <h2 class="ln">A patient decides<br>before they<br>sit down.</h2>
+  <div class="body">
+    <p class="rv">Before anyone books, they look. They want to see the room, the person holding the instrument, and whether they will be spoken to like a person.</p>
+    <p class="rv d1">Most clinic pages answer none of that. A film answers it before the patient finishes scrolling.</p>
+  </div>
+  <a class="hand mono rv d2" href="#proof"><span class="ar">→</span><span>What it looks like when it is shot</span><span class="sp"></span><span>02</span></a>
+</section>
+
+<section class="sec" id="proof" data-n="02">
+  <div class="sec-hd"><span class="mono n">02</span><span class="rl"></span><span class="mono">The proof</span></div>
+  <h2 class="ln">Four takes,<br>one room.</h2>
+  <p class="body rv">No set, no studio, no actors. A normal day at the clinic, framed.</p>
+
+  <div class="trk" id="trk">
+    <div class="pin">
+      <div class="slate">
+        <span class="cor a"></span><span class="cor b"></span><span class="cor c"></span><span class="cor d"></span>
+        <div class="slate-t mono"><span><span class="rec"></span>Rec</span><span id="tkc">Take 01</span><span id="tc">00:00:00</span></div>
+        <div class="slate-b">
+          <div class="tk" id="tkb">
+            <span class="tk-n">01</span>
+            <div class="tk-h">Consult</div>
+          </div>
+          <p class="tk-d" id="tkd">The dentist explains the plan. To the patient, not to the lens.</p>
+          <div class="slate-f mono"><span>Clinic floor</span><span id="tcp">01 / 04</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <a class="hand mono" href="#who"><span class="ar">→</span><span>Who is behind the camera</span><span class="sp"></span><span>03</span></a>
+</section>
+
+<section class="sec" id="who" data-n="03">
+  <div class="sec-hd"><span class="mono n">03</span><span class="rl"></span><span class="mono">Who is behind it</span></div>
+  <h2 class="ln">One studio.<br>Small on purpose.</h2>
+  <div class="body">
+    <p class="lead rv">VEX is run by Saif. He shoots, directs and cuts.</p>
+    <p class="rv d1">A clinic day brings the crew the day needs, no more. Nothing is staged that the clinic does not already do.</p>
+    <p class="rv d2">We work in Egypt, in Arabic, around the clinic's own schedule. The patients in the film are the clinic's patients.</p>
+  </div>
+  <a class="hand mono rv d2" href="#start"><span class="ar">→</span><span>How to start</span><span class="sp"></span><span>04</span></a>
+</section>
+
+<section class="sec" id="start" data-n="04">
+  <div class="sec-hd"><span class="mono n">04</span><span class="rl"></span><span class="mono">How to start</span></div>
+  <h2 class="ln">Start with<br>a day.</h2>
+  <p class="body rv">Send the clinic's name and the room you want filmed. We come, watch a normal day, and send back a cut.</p>
+  <ul class="steps rv d1">
+    <li><span class="mono k">01</span><span class="v"><b>Call.</b> A short call. No deck.</span></li>
+    <li><span class="mono k">02</span><span class="v"><b>Day.</b> We film a normal day at the clinic.</span></li>
+    <li><span class="mono k">03</span><span class="v"><b>Cut.</b> One film for the page, short cuts for the feed.</span></li>
+  </ul>
+  <a class="cta rv d2" href="mailto:hello@example.com"><span>hello@example.com</span><span class="mono">Write</span></a>
+  <p class="mono note">Placeholder contact</p>
+</section>
+</div>
+</main>
+
+<footer class="ft mono">
+  <span class="mk">VEX</span>
+  <span>Egypt / 2026</span>
+  <span>Demo — noindex</span>
+</footer>
+
+<script>
+(function(){
+  var R=document.documentElement, reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var wlc=document.getElementById('wlc'), mk=document.getElementById('mk'), hdmk=document.getElementById('hdmk');
+  var heroIn=document.querySelector('.hero-in'), heroFt=document.querySelector('.hero-ft');
+  var grid=document.querySelector('.grid'), wsub=document.querySelector('.wsub'), hd=document.getElementById('hd');
+  var hdR=document.querySelector('.hd-r'), rest=document.getElementById('rest'), hero=document.querySelector('.hero');
+
+  function clamp(v,a,b){return v<a?a:v>b?b:v}
+  function eOutExpo(t){return t===1?1:1-Math.pow(2,-10*t)}
+  function eOutQuart(t){return 1-Math.pow(1-t,4)}
+
+  var heroH=1, gTop=0, gH=1;
+  var dx=0,dy=0,s=1,started=false,done=false,t0=0,DUR=1400,HOLD=180;
+
+  function measure(){
+    var a=mk.getBoundingClientRect(), b=hdmk.getBoundingClientRect();
+    if(!a.width||!b.width||!a.height) return false;
+    dx=b.left-a.left; dy=b.top-a.top; s=b.height/a.height;
+    gTop=heroIn.offsetTop; gH=heroIn.offsetHeight; heroH=hero.offsetHeight;
+    return true;
+  }
+  function land(){
+    if(done) return; done=true;
+    wlc.style.display='none'; hdmk.style.visibility='visible';
+    mk.style.transform='none';
+    heroIn.style.clipPath='none'; heroIn.style.transform='none';
+    heroFt.style.clipPath='none';
+    grid.style.setProperty('--gv','1');
+    hdR.style.opacity='1'; rest.style.opacity='1';
+    R.classList.remove('anim');
+    onScroll();
+  }
+  function step(ts){
+    if(!t0) t0=ts;
+    var t=ts-t0;
+    if(t<HOLD){requestAnimationFrame(step);return}
+    var q=clamp((t-HOLD)/(DUR-HOLD),0,1);
+    var e=eOutExpo(q), w=eOutQuart(clamp((q-.3)/.7,0,1));
+    mk.style.transform='translate('+(dx*e).toFixed(2)+'px,'+(dy*e).toFixed(2)+'px) scale('+(1+(s-1)*e).toFixed(4)+')';
+    grid.style.setProperty('--gv',String(Math.min(1,(gTop+gH*w)/heroH)));
+    rest.style.opacity=String(w);
+    heroIn.style.clipPath='inset(0 0 '+((1-w)*100).toFixed(2)+'% 0)';
+    heroIn.style.transform='translateY('+((1-w)*26).toFixed(2)+'px)';
+    heroFt.style.clipPath='inset(0 0 '+((1-Math.max(0,(w-.6)/.4))*100).toFixed(2)+'% 0)';
+    wsub.style.opacity=String(1-clamp(q*3.6,0,1));
+    hdR.style.opacity=String(clamp((w-.35)/.45,0,1));
+    if(q<1){requestAnimationFrame(step)} else {land()}
+  }
+  function start(){
+    if(started||done) return; started=true;
+    hdmk.style.visibility='hidden';
+    wlc.style.background='transparent';
+    if(!measure()){ hdmk.style.visibility='visible'; land(); return; }
+    requestAnimationFrame(step);
+  }
+  function skip(){ if(!done) land(); }
+
+  var secs=[].slice.call(document.querySelectorAll('[data-n]')), ct=document.getElementById('ct');
+  var trk=document.getElementById('trk'), tkb=document.getElementById('tkb'), tkc=document.getElementById('tkc'),
+      tc=document.getElementById('tc'), tcp=document.getElementById('tcp'), tkd=document.getElementById('tkd');
+  var TAKES=[
+    ['01','Consult','The dentist explains the plan. To the patient, not to the lens.'],
+    ['02','Room','The chair, the light, the instruments laid out. The room as it is.'],
+    ['03','Hands','The work itself, framed tight. Clean, quiet, no blood.'],
+    ['04','After','Someone leaving, unhurried. The part a brochure cannot show.']
+  ];
+  var cur=-1, ticking=false;
+  function pad2(n){return (n<10?'0':'')+n}
+  function onScroll(){
+    var y=window.scrollY||window.pageYOffset;
+    hd.classList.toggle('b', y>8);
+    var best=null;
+    for(var i=0;i<secs.length;i++){
+      if(secs[i].getBoundingClientRect().top < window.innerHeight*0.45) best=secs[i];
+    }
+    ct.textContent=best?best.getAttribute('data-n'):'00';
+    if(trk){
+      var r=trk.getBoundingClientRect(), total=r.height-window.innerHeight;
+      var pr=total>0?clamp(-r.top/total,0,1):0;
+      var idx=Math.min(TAKES.length-1,Math.floor(pr*TAKES.length));
+      tc.textContent='00:00:'+pad2(Math.round(pr*96));
+      if(idx!==cur){
+        cur=idx; var t=TAKES[idx];
+        tkb.innerHTML='<span class="tk-n">'+t[0]+'</span><div class="tk-h">'+t[1]+'</div>';
+        tkd.textContent=t[2];
+        tkc.textContent='Take '+t[0]; tcp.textContent=t[0]+' / 04';
+        tkb.classList.remove('cut'); void tkb.offsetWidth; tkb.classList.add('cut');
+      }
+    }
+  }
+  window.addEventListener('scroll',function(){ if(!ticking){ticking=true;requestAnimationFrame(function(){onScroll();ticking=false})} },{passive:true});
+
+  var secEls=document.querySelectorAll('.sec');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){
+      for(var k=0;k<es.length;k++){ if(es[k].isIntersecting){ es[k].target.classList.add('in'); io.unobserve(es[k].target);} }
+    },{rootMargin:'0px 0px -8% 0px',threshold:0.01});
+    for(var i=0;i<secEls.length;i++) io.observe(secEls[i]);
+  } else { for(var j=0;j<secEls.length;j++) secEls[j].classList.add('in'); }
+
+  if(reduce){ R.classList.remove('anim'); wlc.style.display='none';
+    hdmk.style.visibility='visible'; hdR.style.opacity='1'; rest.style.opacity='1'; }
+  else{
+    var go=function(){ start() };
+    if(document.fonts&&document.fonts.ready){ document.fonts.ready.then(go); setTimeout(go,700); }
+    else setTimeout(go,300);
+    ['touchstart','wheel','keydown','pointerdown'].forEach(function(ev){
+      window.addEventListener(ev,function(){ if(!done) skip() },{passive:true,once:true});
+    });
+  }
+  onScroll();
+})();
+</script>
+</body>
+</html>
